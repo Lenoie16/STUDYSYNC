@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}StudySync — Session Summary{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+        <span class="ss-chip"><i class="bi bi-journal-text"></i> Summary</span>
+        <span class="ss-chip" style="background:rgba(124,92,255,.12);border-color:rgba(124,92,255,.22);"><i class="bi bi-tag"></i> {{ room.subject_tag }}</span>
+      </div>
+      <h2 class="mb-1">Session Summary</h2>
+      <div class="ss-muted">Room: {{ room.name }}</div>
+      <div class="ss-muted">
+        Started: <span class="ss-mono">{{ session.started_at|date:"Y-m-d H:i:s" }}</span>
+        {% if session.ended_at %}
+          · Ended: <span class="ss-mono">{{ session.ended_at|date:"Y-m-d H:i:s" }}</span>
+        {% else %}
+          · Status: <span class="ss-mono">ACTIVE</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-ss-outline" href="{% url 'rooms:room' room.id %}"><i class="bi bi-arrow-left"></i> Back</a>
+      <a class="btn btn-ss" href="{% url 'rooms:download_summary' room.id %}"><i class="bi bi-download"></i> Download</a>
+    </div>
+  </div>
+
+  <div class="ss-card p-3 p-md-4 mb-3 ss-card-hover">
+    <h5 class="mb-2">Doubts asked</h5>
+    <div class="ss-muted">Messages starting with <span class="ss-mono">?</span></div>
+    <ul class="mt-2 mb-0">
+      {% for d in doubts %}
+        <li class="ss-mono">{{ d.text }}</li>
+      {% empty %}
+        <li class="ss-muted">No doubts in this session.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="ss-card p-3 p-md-4 ss-card-hover">
+    <h5 class="mb-2">Transcript</h5>
+    <div class="ss-muted mb-2">Includes AI answers.</div>
+    <div class="ss-chat">
+      {% for m in messages %}
+        <div class="ss-msg {% if m.is_ai %}ss-ai{% else %}ss-user{% endif %}">
+          <div class="d-flex justify-content-between">
+            <div class="fw-semibold">{% if m.is_ai %}AI{% else %}{{ m.user.username }}{% endif %}</div>
+            <div class="ss-muted ss-mono" style="font-size:.85rem;">{{ m.created_at|date:"H:i:s" }}</div>
+          </div>
+          <div style="white-space:pre-wrap">{{ m.text }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

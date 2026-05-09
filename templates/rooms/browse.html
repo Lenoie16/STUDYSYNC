@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}StudySync — Rooms{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h2 class="mb-0">Room Browser</h2>
+      <div class="ss-muted">Join a subject-specific room or create your own.</div>
+    </div>
+    <a class="btn btn-ss" href="{% url 'rooms:create' %}"><i class="bi bi-plus-circle"></i> Create Room</a>
+  </div>
+
+  <div class="ss-card p-3 mb-3">
+    <form method="get" class="row g-2 align-items-center">
+    <div class="col-sm-8 col-md-6">
+      <input name="q" value="{{ q }}" class="form-control" placeholder="Search by room name or subject tag" />
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-ss-outline" type="submit"><i class="bi bi-search"></i> Search</button>
+    </div>
+    <div class="col-auto ss-muted">
+      Tip: use tags like <span class="ss-mono">dsa</span>, <span class="ss-mono">os</span>, <span class="ss-mono">dbms</span>
+    </div>
+    </form>
+  </div>
+
+  <div class="row g-3">
+    {% for room in rooms %}
+      <div class="col-md-6 col-lg-4">
+        <div class="ss-card ss-card-hover p-3 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-semibold mb-1">{{ room.name }}</div>
+              <div class="ss-muted">
+                <span class="ss-chip"><i class="bi bi-tag"></i> {{ room.subject_tag }}</span>
+              </div>
+            </div>
+            <a class="btn btn-sm btn-ss" href="{% url 'rooms:room' room.id %}"><i class="bi bi-door-open"></i> Join</a>
+          </div>
+          <div class="ss-muted mt-3"><i class="bi bi-calendar3"></i> Created {{ room.created_at|date:"M d, Y" }}</div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="ss-card p-4">
+          <div class="ss-muted mb-2">No rooms yet.</div>
+          <a class="btn btn-ss" href="{% url 'rooms:create' %}"><i class="bi bi-plus-circle"></i> Create the first room</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

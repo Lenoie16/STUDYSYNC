@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}StudySync — Login{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="ss-card p-4 p-md-5 ss-card-hover">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="ss-chip"><i class="bi bi-box-arrow-in-right"></i> Sign in</span>
+          <span class="ss-chip" style="background:rgba(45,212,255,.12);border-color:rgba(45,212,255,.22);"><i class="bi bi-shield-lock"></i> Secure</span>
+        </div>
+        <h2 class="mb-3">Login</h2>
+        <form method="post" class="d-grid gap-3">
+          {% csrf_token %}
+          <div>
+            <label class="form-label">Username</label>
+            <input class="form-control" type="text" name="username" autofocus required />
+          </div>
+          <div>
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required />
+          </div>
+          <button class="btn btn-ss" type="submit"><i class="bi bi-arrow-right-circle"></i> Login</button>
+        </form>
+        <div class="ss-muted mt-3">
+          New here? <a href="{% url 'accounts:signup' %}">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}StudySync - Home{% endblock %}
+{% block content %}
+  <div class="ss-card ss-hero ss-cinema p-4 p-md-5 mb-4">
+    <div class="ss-hero-glow" aria-hidden="true"></div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <div class="d-flex align-items-center gap-2 mb-3 flex-wrap ss-stagger">
+          <span class="ss-chip"><i class="bi bi-stars"></i> Live Study Rooms</span>
+          <span class="ss-chip" style="background:rgba(45,212,255,.12);border-color:rgba(45,212,255,.22);"><i class="bi bi-robot"></i> AI Doubt Solver</span>
+          <span class="ss-chip" style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.22);"><i class="bi bi-broadcast-pin"></i> Real-time Flow</span>
+        </div>
+        <h1 class="display-5 fw-semibold mb-3 ss-stagger">Study together in a live cinematic workspace.</h1>
+        <p class="ss-muted mb-4 ss-lead ss-stagger">
+          Real-time chat, shared notes, synced Pomodoro, and instant AI help in a room that feels active, focused, and alive.
+        </p>
+        <div class="d-flex flex-wrap gap-2 ss-stagger">
+          <a class="btn btn-ss ss-magnetic" href="{% url 'rooms:browse' %}"><i class="bi bi-grid-3x3-gap"></i> Browse Rooms</a>
+          {% if request.user.is_authenticated %}
+            <a class="btn btn-ss-outline ss-magnetic" href="{% url 'rooms:create' %}"><i class="bi bi-plus-circle"></i> Create Room</a>
+          {% else %}
+            <a class="btn btn-ss-outline ss-magnetic" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Login to Start</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="ss-orbit-stage" aria-hidden="true">
+          <div class="ss-orbit-ring ss-orbit-ring-a"></div>
+          <div class="ss-orbit-ring ss-orbit-ring-b"></div>
+          <div class="ss-live-window ss-live-window-main">
+            <div class="ss-window-top">
+              <span></span><span></span><span></span>
+              <div class="ss-live-pill">LIVE</div>
+            </div>
+            <div class="ss-wave-bars">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="ss-mini-chat">
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+          </div>
+          <div class="ss-live-window ss-live-window-notes">
+            <i class="bi bi-pencil-square"></i>
+            <span>Notes syncing</span>
+          </div>
+          <div class="ss-live-window ss-live-window-ai">
+            <i class="bi bi-stars"></i>
+            <span>AI answer ready</span>
+          </div>
+          <div class="ss-live-window ss-live-window-time">
+            <i class="bi bi-clock"></i>
+            <span>25:00 focus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 ss-reveal-group">
+    <div class="col-md-6 col-lg-3">
+      <div class="ss-kpi ss-reveal">
+        <div class="ss-muted"><i class="bi bi-chat-dots"></i> Chat</div>
+        <div class="fw-semibold">Instant room flow</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ss-kpi ss-reveal">
+        <div class="ss-muted"><i class="bi bi-pencil-square"></i> Notepad</div>
+        <div class="fw-semibold">Shared live notes</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ss-kpi ss-reveal">
+        <div class="ss-muted"><i class="bi bi-clock"></i> Pomodoro</div>
+        <div class="fw-semibold">Synced focus timer</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ss-kpi ss-reveal">
+        <div class="ss-muted"><i class="bi bi-lightbulb"></i> Doubts</div>
+        <div class="fw-semibold">AI explanations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-7">
+      <div class="ss-card ss-card-hover ss-reveal p-4 h-100">
+        <h4 class="mb-2"><i class="bi bi-moon-stars"></i> Built for late-night self-study</h4>
+        <p class="ss-muted mb-3">
+          When you're stuck, you shouldn't wait for replies. Ask inside the room and get an explanation tailored to the subject tag.
+        </p>
+        <div class="ss-divider"></div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="ss-muted mb-1"><i class="bi bi-question-circle"></i> Doubt format</div>
+            <div class="ss-mono">?Explain DFS vs BFS</div>
+          </div>
+          <div class="col-md-6">
+            <div class="ss-muted mb-1"><i class="bi bi-tag"></i> Room tag</div>
+            <div class="ss-mono">dsa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="ss-card ss-card-hover ss-reveal p-4 h-100">
+        <h5 class="mb-3">Flow</h5>
+        <ol class="mb-0 ss-muted">
+          <li>Create or join a room.</li>
+          <li>Chat and ask doubts with <span class="ss-mono">?</span>.</li>
+          <li>Co-edit notes live.</li>
+          <li>Start the synced Pomodoro.</li>
+          <li>Download session summary.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+{% endblock %}

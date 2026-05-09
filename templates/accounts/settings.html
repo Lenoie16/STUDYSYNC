@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}StudySync - Settings{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-7">
+      <div class="ss-card p-4 p-md-5 ss-card-hover">
+        <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+          <span class="ss-chip"><i class="bi bi-sliders"></i> Settings</span>
+          <span class="ss-chip" style="background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.16);"><i class="bi bi-stars"></i> Gemini AI</span>
+        </div>
+        <h2 class="mb-2">AI Settings</h2>
+        <div class="ss-muted mb-4">Save your Gemini API key here. StudySync will use it for AI doubts and PDF notes.</div>
+
+        <form method="post" class="d-grid gap-3">
+          {% csrf_token %}
+          <div>
+            <label class="form-label">Display name</label>
+            <input class="form-control" type="text" name="display_name" value="{{ request.user.profile.display_name }}" placeholder="Your study name" />
+          </div>
+          <div>
+            <label class="form-label">Gemini API key</label>
+            <input class="form-control" type="password" name="gemini_api_key" placeholder="{% if masked_key %}Leave blank to keep current key{% else %}Paste your Gemini API key{% endif %}" autocomplete="off" />
+            {% if masked_key %}
+              <div class="ss-muted mt-1">Current key: <span class="ss-mono">{{ masked_key }}</span></div>
+              <label class="form-check ss-muted mt-2">
+                <input class="form-check-input" type="checkbox" name="clear_gemini_api_key" value="1" />
+                Clear saved Gemini key
+              </label>
+            {% else %}
+              <div class="ss-muted mt-1">No Gemini key saved yet.</div>
+            {% endif %}
+          </div>
+          <div class="ss-pdf-box">
+            <div class="fw-semibold mb-1"><i class="bi bi-shield-lock"></i> How this is used</div>
+            <div class="ss-muted">When you ask a doubt or upload a PDF in a room, the app uses this key for Gemini. Keep it private.</div>
+          </div>
+          <button class="btn btn-ss" type="submit"><i class="bi bi-check2-circle"></i> Save Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

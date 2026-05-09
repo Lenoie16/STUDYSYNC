@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}StudySync — Create Room{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="ss-card p-4 p-md-5 ss-card-hover">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="ss-chip"><i class="bi bi-plus-circle"></i> New Room</span>
+          <span class="ss-chip" style="background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.16);"><i class="bi bi-lightbulb"></i> AI-tailored</span>
+        </div>
+        <h2 class="mb-3">Create a Study Room</h2>
+        <form method="post" class="d-grid gap-3">
+          {% csrf_token %}
+          <div>
+            <label class="form-label">Room name</label>
+            {{ form.name }}
+            <div class="ss-muted mt-1">Keep it short and recognizable.</div>
+          </div>
+          <div>
+            <label class="form-label">Subject tag</label>
+            {{ form.subject_tag }}
+            <div class="ss-muted mt-1">Used to tailor AI explanations (e.g. <span class="ss-mono">dsa</span>).</div>
+          </div>
+          <button class="btn btn-ss" type="submit"><i class="bi bi-check2-circle"></i> Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
